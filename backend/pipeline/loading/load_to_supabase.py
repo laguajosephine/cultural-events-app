@@ -4,7 +4,7 @@ from supabase import create_client, Client
 
 # 🔑 REMPLACE avec tes infos
 SUPABASE_URL = "https://nydmrgqceszxqkgjblmj.supabase.co"
-SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55ZG1yZ3FjZXN6eHFrZ2pibG1qIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3ODA2NTQwNSwiZXhwIjoyMDkzNjQxNDA1fQ.nvzwqm6rHYnXpCgyO2Sjx6z8IegkH2CUZ8OLQtHgkIc"
+SUPABASE_KEY = ""
 
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
