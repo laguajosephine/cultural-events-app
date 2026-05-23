@@ -1,26 +1,33 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { supabase } from "@/lib/supabase"
+import Link from "next/link"
 import Masonry from "react-masonry-css"
+import { supabase } from "@/lib/supabase"
 import "./events.css"
+
+import "@fontsource/dm-serif-display"
+import "@fontsource/plus-jakarta-sans"
 
 type CulturalEvent = {
   id: number
   title: string
   venue_name: string
   image_url: string | null
+  category: string | null
 }
 
+
 export default function EventsPage() {
-  const [events, setEvents] = useState<CulturalEvent[]>([])
+  const [events, setEvents] =
+    useState<CulturalEvent[]>([])
 
   useEffect(() => {
     async function fetchEvents() {
       const { data } = await supabase
         .from("events")
         .select("*")
-        .limit(50)
+        .limit(100)
 
       if (data) {
         setEvents(data as CulturalEvent[])
@@ -38,111 +45,126 @@ export default function EventsPage() {
   }
 
   return (
-    <div
-      style={{
-        background: "#FFF9F4",
-        minHeight: "100vh",
-        padding: "24px",
-      }}
-    >
-      <h1
-        style={{
-          fontSize: "42px",
-          fontWeight: 700,
-          marginBottom: "24px",
-          color: "#222",
-        }}
-      >
-        Explore Culture
-      </h1>
+    <div className="page-container">
 
+      {/* TOP BAR */}
+      <header className="top-header">
+        <div className="brand">
+          PROJECT NAME
+        </div>
+
+        <nav className="nav-links">
+  <a href="/events">Explorer</a>
+  <a href="/map">Carte</a>
+  <a href="#">Sauvegardés</a>
+  <a href="#">Profil</a>
+</nav>
+      </header>
+
+      {/* STRIPES */}
+      <div className="stripe-bar">
+  {Array.from({ length: 18 }).map((_, i) => {
+    const colors = ["#B99CBB", "#C03410", "#F5C561"]
+    return (
       <div
+        key={i}
+        className="stripe"
         style={{
-          display: "flex",
-          gap: "12px",
-          marginBottom: "24px",
-          overflowX: "auto",
+          background: colors[i % 3],
+          height: "8px",
+          flex: 1,
         }}
-      >
-        {[
-          "Expositions",
-          "Théâtre",
-          "Danse",
-          "Gratuit",
-          "Aujourd'hui",
-          "Cette semaine",
-        ].map((filter) => (
-          <button
-            key={filter}
-            style={{
-              background: "#6C47FF",
-              color: "white",
-              border: "none",
-              padding: "10px 18px",
-              borderRadius: "999px",
-              cursor: "pointer",
-              fontWeight: 600,
-            }}
-          >
-            {filter}
-          </button>
-        ))}
+      />
+    )
+  })}
+</div>
+
+      {/* CONTENT */}
+      <div className="content-container">
+
+        {/* SEARCH */}
+        <div className="search-wrapper">
+          <input
+            className="search-bar"
+            placeholder="Rechercher ..."
+          />
+        </div>
+
+        {/* FILTERS */}
+        <div className="filters">
+          {[
+            "Expo",
+            "Musique",
+            "Danse",
+            "Littérature",
+            "Théâtre",
+          ].map((filter) => (
+            <button
+              key={filter}
+              className="filter-pill"
+            >
+              {filter}
+            </button>
+          ))}
+        </div>
+
+        {/* EVENTS */}
+        <Masonry
+          breakpointCols={breakpointColumnsObj}
+          className="masonry-grid"
+          columnClassName="masonry-grid-column"
+        >
+          {events.map((event) => {
+            const category =
+              event.category
+
+            return (
+              <Link
+                key={event.id}
+                href={`/events/${event.id}`}
+                style={{
+                  textDecoration: "none",
+                }}
+              >
+                <div
+                  className="event-card"
+                  style={{
+                    borderTop: `8px solid var(--${category})`,
+                  }}
+                >
+                  <div className="image-wrapper">
+                    <img
+                      src={
+                        event.image_url ||
+                        "https://images.unsplash.com/photo-1518998053901-5348d3961a04"
+                      }
+                      alt={event.title}
+                      className="event-image"
+                    />
+                  </div>
+
+                  <div className="card-content">
+
+                    <span
+                      className={`event-tag ${category}`}
+                    >
+                      {category}
+                    </span>
+
+                    <h3 className="event-title">
+                      {event.title}
+                    </h3>
+
+                    <p className="venue-name">
+                      {event.venue_name}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            )
+          })}
+        </Masonry>
       </div>
-
-      <Masonry
-        breakpointCols={breakpointColumnsObj}
-        className="masonry-grid"
-        columnClassName="masonry-grid-column"
-      >
-        {events.map((event) => (
-          <div
-            key={event.id}
-            style={{
-              background: "white",
-              borderRadius: "24px",
-              overflow: "hidden",
-              marginBottom: "20px",
-              boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
-              cursor: "pointer",
-              transition: "0.2s",
-            }}
-          >
-            <img
-              src={
-                event.image_url ||
-                "https://images.unsplash.com/photo-1518998053901-5348d3961a04"
-              }
-              alt={event.title}
-              style={{
-                width: "100%",
-                objectFit: "cover",
-              }}
-            />
-
-            <div style={{ padding: "16px" }}>
-              <h3
-                style={{
-                  fontSize: "18px",
-                  fontWeight: 700,
-                  marginBottom: "8px",
-                  color: "#222",
-                }}
-              >
-                {event.title}
-              </h3>
-
-              <p
-                style={{
-                  color: "#666",
-                  fontSize: "15px",
-                }}
-              >
-                {event.venue_name}
-              </p>
-            </div>
-          </div>
-        ))}
-      </Masonry>
     </div>
   )
 }
