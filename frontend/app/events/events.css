@@ -1,239 +1,334 @@
-:root {
-  --expo: #9CA763;
-  --musique: #F5862D;
-  --danse: #DE3A43;
-  --littérature: #0F3C65;
-  --théâtre: #371931;
-  --autre: #999;
+/* =========================
+   GLOBAL LAYOUT
+========================= */
 
-  --background: #F8F5E5;
-  --card: #FAF1CA;
-  --header: #F28F4B;
-
-  --stripe1: #B99CBB;
-  --stripe2: #C03410;
-  --stripe3: #F5C561;
-  --stripe4: #0F3C65;
-}
-
-body {
-  margin: 0;
-  background: var(--background);
-  font-family: "Plus Jakarta Sans", sans-serif;
-}
-
-/* PAGE */
-
-.page-container {
+.events-page {
+  background: #F8D3AF;
   min-height: 100vh;
+  font-family: Inter, sans-serif;
 }
 
-/* HEADER */
+/* =========================
+   TOP BAR
+========================= */
 
-.top-header {
-  background: var(--header);
-  padding: 22px 48px;
+.topbar {
+  background: #D52518;
+  color: #FFCA26;
+
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+
+  /* un peu plus de respiration globale */
+  padding: 24px clamp(24px, 6vw, 120px);
 }
 
-.brand {
-  font-family: "DM Serif Display", serif;
-  font-size: 42px;
-  color: #F5C561; /* changé */
-}
-
-.nav-links {
-  display: flex;
-  gap: 28px;
-}
-
-.nav-links a {
-  color: #F5C561;
-  text-decoration: none;
+/* LOGO */
+.logo {
+  font-family: "Josefin Sans", sans-serif;
   font-weight: 700;
+  font-style: italic;
+
+  font-size: clamp(34px, 3.5vw, 64px);
+
+  /* petit recul mais propre */
+  margin-left: clamp(0px, 3vw, 80px);
 }
 
-/* STRIPES */
-
-.stripe-bar {
+/* NAV */
+.nav {
   display: flex;
-  height: 8px;
+  align-items: center;
+
+  /* 🔥 GROS ESPACEMENT */
+  gap: clamp(24px, 6vw, 140px);
+
+  margin-right: clamp(0px, 3vw, 80px);
 }
+
+/* LINKS */
+.nav a {
+  color: #FFCA26;
+  text-decoration: none;
+  font-weight: 500;
+
+  font-size: clamp(15px, 1.3vw, 20px);
+  letter-spacing: 0.8px;
+}
+
+/* SEPARATEURS | */
+.sep {
+  color: #FFCA26;
+  opacity: 0.6;
+
+  /* un peu plus discret que les liens */
+  font-size: 18px;
+
+  user-select: none;
+}
+
+/* hover clean */
+.nav a:hover {
+  opacity: 0.75;
+}
+
+/* =========================
+   STRIPES
+========================= */
 
 .stripe {
+  height: 6px;
+}
+
+.stripe1 { background: #FFCA26; }
+.stripe2 { background: #F86015; }
+.stripe3 { background: #9ABC05; }
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-bar {
+  margin: 16px;
+  background: #F86015;
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  color: #FFFFCD;
+  font-size: 16px;
+}
+
+
+/* =========================
+   FILTER BAR (compacte)
+========================= */
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 16px;
+}
+
+/* bouton filtre */
+.filter-toggle {
+  background: #D52518;
+  color: #FFCA26;
+
+  border: none;
+  border-radius: 999px;
+
+  padding: 8px 14px;
+
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* quick chips sur une seule ligne */
+.quick-filters {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
   flex: 1;
 }
 
-.purple {
-  background: var(--stripe1);
-}
-
-.red {
-  background: var(--stripe2);
-}
-
-.yellow {
-  background: var(--stripe3);
-}
-
-.blue {
-  background: var(--stripe4);
-}
-
-/* CONTENT */
-
-.content-container {
-  padding: 36px;
-}
-
-/* SEARCH */
-
-.search-wrapper {
-  margin-bottom: 24px;
-}
-
-.search-bar {
-  width: 100%;
-  background: #B99CBB;
-  border: none;
-  border-radius: 20px;
-  padding: 20px;
-  font-size: 16px;
-  color: #F8F5E5;
-  box-sizing: border-box;
-}
-
-.search-bar::placeholder {
-  color: #F8F5E5;
-}
-
-/* FILTERS */
-
-.filters {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  margin-bottom: 28px;
-}
-
-.filter-pill {
+/* chips */
+.chip {
   border: none;
   border-radius: 999px;
-  padding: 12px 18px;
+
+  padding: 6px 12px;
+  font-size: 13px;
+
   cursor: pointer;
-  background: #FAF1CA;
-  font-weight: 700;
+  white-space: nowrap;
+
+  color: white;
 }
 
-/* GRID */
+/* couleurs catégories */
+.expo { background: #9ABC05; }
+.musique { background: #F86015; }
+.danse { background: #DE3A43; }
+.littérature { background: #19532B; }
+.théâtre { background: #FFCA26; color: #000; }
+
+.chip.active {
+  transform: scale(1.05);
+  outline: 2px solid rgba(0,0,0,0.2);
+}
+
+/* =========================
+   FILTER PANEL (dropdown)
+========================= */
+
+.filter-panel {
+  margin: 0 16px 12px 16px;
+  padding: 14px;
+
+  background: #F3E8CC;
+  border-radius: 16px;
+
+  display: flex;
+  gap: 40px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.filter-group button {
+  background: white;
+  border: none;
+  border-radius: 10px;
+
+  padding: 6px 10px;
+
+  cursor: pointer;
+}
+
+/* =========================
+   PINTEREST GRID
+========================= */
 
 .masonry-grid {
   display: flex;
-  margin-left: -20px;
+  margin-left: -16px;
   width: auto;
+  padding: 16px;
 }
 
-.masonry-grid-column {
-  padding-left: 20px;
+.masonry-column {
+  padding-left: 16px;
   background-clip: padding-box;
 }
 
-/* CARD */
+/* =========================
+   CARD
+========================= */
 
-.event-card {
-  background: var(--card);
-  border-radius: 26px;
+.card {
+  background:#F3E8CC ;
+  color: #F86015;
+  border-radius: 18px;
+  margin-bottom: 16px;
   overflow: hidden;
-  margin-bottom: 22px;
-  transition: 0.25s ease;
-  box-shadow:
-    0 8px 22px rgba(0,0,0,0.08);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease;
 }
 
-.event-card:hover {
+.card:hover {
   transform: translateY(-4px);
 }
 
-.image-wrapper {
-  overflow: hidden;
-}
-
-.event-image {
+/* IMAGE — IMPORTANT: no fixed height */
+.card-img {
   width: 100%;
+  height: auto;
   display: block;
-  transition: transform 0.4s ease;
-}
-
-.event-card:hover .event-image {
-  transform: scale(1.03);
 }
 
 /* CONTENT */
-
 .card-content {
-  padding: 18px;
+  padding: 14px;
 }
 
-.event-tag {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 999px;
-  padding: 6px 12px;
-  text-transform: uppercase;
-  border: 2px solid currentColor;
-  background: transparent;
-  margin-bottom: 10px;
-}
-
-/* CATEGORY COLORS */
-
-.event-tag.expo { color: #9CA763; }
-.event-tag.musique { color: #F5862D; }
-.event-tag.danse { color: #DE3A43; }
-.event-tag.littérature { color: #0F3C65; }
-.event-tag.théâtre { color: #371931; }
-
-/* TYPO */
-
-.event-title {
-  font-family:
-    "DM Serif Display",
-    serif;
-
-  color: #371931;
-  font-size: 28px;
+/* TITLE BIGGER */
+.card-title {
+  font-weight: 800;
+  font-size: 25px;
+  margin: 8px 0;
   line-height: 1.2;
-  margin-top: 16px;
-  margin-bottom: 10px;
 }
 
-.venue-name {
-  color: #6A6458;
+/* VENUE */
+.card-venue {
   font-size: 15px;
+  opacity: 0.75;
 }
 
-.event-page {
-  background: #F8F5E5;
-  min-height: 100vh;
+/* TAG */
+.tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: white;
+  display: inline-block;
+  margin-bottom: 8px;
 }
 
-.event-hero img {
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
+/* ACTIONS */
+.card-actions {
+  display: flex;
+  justify-content: flex-start; /* IMPORTANT */
+  margin-top: 12px;
 }
 
-.event-content {
-  padding: 40px;
-  max-width: 800px;
-  margin: auto;
+/* NOUVEAU CONTAINER */
+.actions-group {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
-.event-description {
-  margin-top: 20px;
-  line-height: 1.6;
-  color: #3a3a3a;
+/* boutons */
+.action-btn {
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  font-size: 18px;
+
+  transition: transform 0.15s ease, background 0.2s ease;
 }
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* optionnel : différenciation */
+.action-btn.like {
+  color: #D52518;
+}
+
+.action-btn.save {
+  color: #19532B;
+}
+
+/* =========================
+   CATEGORY COLORS
+========================= */
+
+.expo { background: #9ABC05; }
+.musique { background: #F86015; }
+.danse { background: #DE3A43; }
+.littérature { background: #19532B; }
+.théâtre { background: #FFCA26; }
+.autre { background: #999999; }
